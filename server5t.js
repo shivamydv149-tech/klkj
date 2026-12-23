@@ -786,9 +786,9 @@ io.on('connection', (socket) => {
 app.get('/api/settings', (req, res) => res.json(publicSettings(readDB().settings)));
 
 app.post('/api/register', (req, res) => {
-  const { name, phone, password, secretKey, referralCode } = req.body || {};
-  if (!name || !phone || !password || !secretKey) {
-    return res.status(400).json({ error: 'Name, mobile number, password, and secret key are required' });
+  const { name, phone,new password, secretKey, referralCode } = req.body || {};
+  if (!name || !phone || !new password || !secretKey) {
+    return res.status(400).json({ error: 'Name, mobile number, new password, and secret key are required' });
   }
   const cleanSecret = String(secretKey).trim();
   if (cleanSecret.length < 3) {
